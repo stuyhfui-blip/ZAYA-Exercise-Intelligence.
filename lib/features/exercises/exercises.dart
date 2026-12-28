@@ -1,0 +1,27 @@
+enum ContentStatus { draft, underReview, approved, published, archived }
+
+class Muscle {
+  const Muscle({required this.id, required this.nameEn, this.nameAr});
+  final String id;
+  final String nameEn;
+  final String? nameAr;
+}
+
+class Exercise {
+  const Exercise({
+    required this.id,
+    required this.nameEn,
+    this.nameAr,
+    this.status = ContentStatus.draft,
+  });
+
+  /// Permanent ID, never derived from a translated name.
+  final String id;
+  final String nameEn;
+  final String? nameAr;
+  final ContentStatus status;
+}
+
+abstract interface class ExerciseRepository {
+  Future<int> count();
+}
