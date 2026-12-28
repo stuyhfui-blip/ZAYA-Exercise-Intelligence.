@@ -1,5 +1,5 @@
 name: CI
-on: [push, pull_request]
+on: [push, pull_request, workflow_dispatch]
 permissions:
   contents: write
 jobs:
@@ -7,6 +7,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Check source files are in the repo
+        run: ls pubspec.yaml lib/main.dart lib/app.dart lib/core/database.dart lib/features/exercises/exercise.dart lib/features/exercises/sqlite_exercise_repository.dart test/widget_test.dart test/database_test.dart
       - uses: actions/setup-java@v4
         with: {distribution: temurin, java-version: '17'}
       - uses: subosito/flutter-action@v2
@@ -17,8 +19,15 @@ jobs:
       - run: flutter analyze --no-fatal-infos
       - run: flutter test
       - run: flutter build apk --debug
+      - run: dart format --output=none --set-exit-if-changed lib test
+        continue-on-error: true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: app-debug
+          path: build/app/outputs/flutter-apk/app-debug.apk
+          if-no-files-found: error
       - name: Publish APK
-        if: github.event_name == 'push'
+        if: github.event_name != 'pull_request'
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "build-${{ github.run_number }}" build/app/outputs/flutter-apk/app-debug.apk --title "ZAYA build ${{ github.run_number }}"
+        run: gh release create "build-${{ github.run_number }}-${{ github.run_attempt }}" build/app/outputs/flutter-apk/app-debug.apk --target "${{ github.sha }}" --title "ZAYA build ${{ github.run_number }}"
