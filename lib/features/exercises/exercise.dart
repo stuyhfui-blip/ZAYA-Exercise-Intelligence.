@@ -24,4 +24,7 @@ class Exercise {
 
 abstract interface class ExerciseRepository {
   Future<int> count();
+
+  /// Matches English names, or Arabic and English muscle names.
+  Future<List<Exercise>> search(String query, {int limit, int offset});
 }

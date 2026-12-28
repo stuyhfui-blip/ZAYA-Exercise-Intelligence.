@@ -5,6 +5,11 @@ import 'package:zaya_exercise_intelligence/features/exercises/exercise.dart';
 class FakeRepository implements ExerciseRepository {
   @override
   Future<int> count() async => 3;
+
+  @override
+  Future<List<Exercise>> search(String query,
+          {int limit = 30, int offset = 0}) async =>
+      const [];
 }
 
 void main() {
