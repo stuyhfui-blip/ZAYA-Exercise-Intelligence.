@@ -4,18 +4,25 @@ import 'package:zaya_exercise_intelligence/features/exercises/exercise.dart';
 
 class FakeRepository implements ExerciseRepository {
   @override
-  Future<int> count() async => 3;
+  Future<int> count() async => 1;
 
   @override
-  Future<List<Exercise>> search(String query,
-          {int limit = 30, int offset = 0}) async =>
-      const [];
+  Future<List<Exercise>> search(
+    String query, {
+    String? muscleId,
+    String? equipmentId,
+    int limit = 30,
+    int offset = 0,
+  }) async =>
+      const [Exercise(id: 'ex_000001', nameEn: 'Squat')];
 }
 
 void main() {
-  testWidgets('dashboard shows the repository count', (tester) async {
+  testWidgets('lists exercises and opens details', (tester) async {
     await tester.pumpWidget(ZayaApp(repository: FakeRepository()));
     await tester.pumpAndSettle();
-    expect(find.text('Exercises in database: 3'), findsOneWidget);
+    await tester.tap(find.text('Squat'));
+    await tester.pumpAndSettle();
+    expect(find.text('تفاصيل التمرين'), findsOneWidget);
   });
 }
