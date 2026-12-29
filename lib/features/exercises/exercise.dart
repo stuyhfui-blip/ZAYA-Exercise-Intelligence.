@@ -13,7 +13,11 @@ class Exercise {
     required this.nameEn,
     this.nameAr,
     this.status = ContentStatus.draft,
+    this.muscleId,
+    this.equipmentId,
   });
+  final String? muscleId;
+  final String? equipmentId;
 
   /// Permanent ID, never derived from a translated name.
   final String id;
@@ -26,5 +30,11 @@ abstract interface class ExerciseRepository {
   Future<int> count();
 
   /// Matches English names, or Arabic and English muscle names.
-  Future<List<Exercise>> search(String query, {int limit, int offset});
+  Future<List<Exercise>> search(
+    String query, {
+    String? muscleId,
+    String? equipmentId,
+    int limit,
+    int offset,
+  });
 }
